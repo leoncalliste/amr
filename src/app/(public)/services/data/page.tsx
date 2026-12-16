@@ -1,97 +1,159 @@
-import { DivisionOverview } from "@/components/marketing/division";
-import { dataCatalog } from "@/config/catalog";
+import { CtaBand, PageHero, Section } from "@/components/marketing/sections";
+import { ServiceJsonLd } from "@/components/seo/json-ld";
+import { ButtonLink } from "@/components/ui/button";
 import { pageMetadata } from "@/config/seo";
+import { cn } from "@/lib/utils";
 
-export const metadata = pageMetadata(
-  "AI Data Infrastructure",
-  "The foundation of reliable artificial intelligence: collection, annotation, human feedback, quality review, and training-data preparation.",
-  "/services/data",
-);
+const description =
+  "Americantriangle prepares, annotates, and validates the data that powers AI systems, from structured datasets and human feedback to reviewed training examples.";
 
-const foundation = dataCatalog.filter((item) => item.href === "/services/data/annotation" || item.href === "/services/data/feedback");
+export const metadata = pageMetadata("Building the data foundation for better AI", description, "/services/data");
+
+const services = [
+  {
+    title: "Annotation",
+    status: "Available" as const,
+    body: "Specialists apply labels, spans, or structure to text and structured items against a schema you approve.",
+    note: "Image, audio, and video annotation are planned.",
+  },
+  {
+    title: "Classification",
+    status: "Available" as const,
+    body: "Each item is assigned to an allowed set of labels. The classes are named before the work starts.",
+  },
+  {
+    title: "Preference feedback",
+    status: "Available" as const,
+    body: "People rank or compare model outputs. A separate reviewer can score a sample. The result is the preference record, not an RLHF run or a trained model.",
+  },
+  {
+    title: "Training data preparation",
+    status: "Available" as const,
+    body: "People write or correct input and output examples, and can write prompts to a specification. The approved set is versioned for export. Preparing examples does not train a model.",
+  },
+  {
+    title: "Quality assurance",
+    status: "Available" as const,
+    body: "Someone other than the author accepts, returns, or rejects the submission. The decision stays with the work.",
+  },
+];
+
+const trace = [
+  ["01", "Schema", "The instruction and the allowed labels are agreed before anyone starts."],
+  ["02", "Contributor", "A specialist prepares the item."],
+  ["03", "Review", "A different person accepts, returns, or rejects it."],
+  ["04", "Record", "The schema, the contributor, and the review stay with the submission."],
+] as const;
+
+const workflows = [
+  {
+    title: "Support-ticket labeling",
+    steps: ["A set of tickets", "An approved list of labels", "Specialists apply the labels", "A reviewer who did not label the sample accepts or returns it"],
+    result: "The export is the labeled set, not a trained classifier.",
+  },
+  {
+    title: "Model-output preference ranking",
+    steps: ["Two answers to the same prompt", "A contributor records the preference", "A different person scores a sample against written criteria", "The preference and the review are stored together"],
+    result: "The record is the preference and the review. It is not a trained model.",
+  },
+] as const;
 
 export default function DataServicesPage() {
   return (
-    <DivisionOverview
-      eyebrow="The foundation"
-      title="The foundation of reliable artificial intelligence."
-      lede="Reliable systems depend on data a person can explain and another person can review. This division collects, annotates, compares, curates, and prepares that data. Talent is the person who prepares or reviews it, technology is the schema and the stored record, and the opportunity is the dataset the client needs. Preference data can later support training or RLHF. Preparing it is not a training run."
-      path="/services/data"
-      crumbs={[
-        { href: "/", label: "Home" },
-        { label: "Data infrastructure" },
-      ]}
-      capabilityTitle="What this division produces."
-      capabilityLede="Each capability names a work product. Availability in the catalog below says whether the first release stores it."
-      capabilities={[
-        {
-          title: "Data collection and annotation",
-          body: "First release for text and structured items. People apply labels, classes, spans, or prompts against a schema you approve. Image, audio, and video annotation are later.",
-        },
-        {
-          title: "Human feedback and RLHF",
-          body: "First release stores rankings and pairwise preferences, reviewed separately from the author. That set can support a later RLHF or training engagement. This service does not run the training.",
-        },
-        {
-          title: "Data quality assurance",
-          body: "First release uses one review layer. Someone other than the author accepts, returns, or rejects the submission. The decision stays with the work.",
-        },
-        {
-          title: "Training data preparation",
-          body: "First release. People write or correct input and output examples. The approved set is versioned for export. Preparing examples does not train a model.",
-        },
-        {
-          title: "Data curation and management",
-          body: "First release keeps the schema, the contributor, the review, and the export together. It is a project record, not a separate data-platform product.",
-        },
-      ]}
-      problemTitle="The data problems this work is for."
-      problemLede="These are conditions the service is built to make visible. They are not a claim about any current client."
-      problems={[
-        {
-          title: "No written instruction",
-          body: "Source material without a schema or a decision rule cannot be labeled consistently. The project names both before work starts.",
-        },
-        {
-          title: "No trace to a reviewer",
-          body: "A label that cannot be tied to a person and a review is not a finished record. Acceptance, return, and rejection stay on the submission.",
-        },
-        {
-          title: "Preferences treated as training",
-          body: "A ranking is a dataset. It is not evidence that a model was trained or that a preference model was produced.",
-        },
-        {
-          title: "Examples without a version",
-          body: "Input and output pairs that leave the project without approval and a version cannot be used as a controlled training set.",
-        },
-      ]}
-      useCases={[
-        {
-          title: "A labeled set with a second reader",
-          body: "A team has support tickets and an approved label list. Contributors apply the labels. A reviewer who did not label the sample accepts or returns the batch. The export is the labeled set, not a trained classifier.",
-        },
-        {
-          title: "A preference set for later training",
-          body: "Two answers to the same prompt need a ranking. A contributor records the preference. A different person scores a sample against the written criteria. The stored result is the preference and the review.",
-        },
-      ]}
-      approachTitle="How the work is controlled."
-      approach={[
-        "The inquiry names the material, the schema, and the decision to record. It does not create the project by itself.",
-        "Contributors see paid work only after the profile and the assessment a project requires. Registration is not an assignment.",
-        "The first release uses one review layer: a person other than the author scores the submission.",
-        "The client receives the defined record: labels, preferences, or approved examples. Model training, if it is needed, is scoped in the intelligence division.",
-      ]}
-      catalogTitle="Each row is a service, not a slogan."
-      catalogLede="The client receives a defined work product. A person does the work. A different person can review it."
-      catalog={foundation}
-      cta={{
-        eyebrow: "Data projects",
-        title: "Start with the material and the schema.",
-        body: "Tell us what must be labeled, compared, or prepared. The inquiry is stored. It does not create a project by itself.",
-        href: "/consultation?type=data_infrastructure",
-        label: "Request a data consultation",
-      }}
-    />
+    <>
+      <ServiceJsonLd name="AI Data Infrastructure" description={description} path="/services/data" />
+      <PageHero
+        eyebrow="AI data infrastructure"
+        title="Building the data foundation for better AI."
+        lede="We prepare, annotate, and validate the data that powers AI systems. From structured datasets and human feedback to reviewed training examples, we help organizations turn raw information into reliable, usable data."
+        crumbs={[
+          { href: "/", label: "Home" },
+          { label: "Data infrastructure" },
+        ]}
+        actions={
+          <ButtonLink href="#capabilities" variant="accent" className="gap-2 rounded-full px-6">
+            Explore our data capabilities
+            <span aria-hidden="true">→</span>
+          </ButtonLink>
+        }
+      />
+
+      <Section
+        id="capabilities"
+        eyebrow="Capabilities"
+        title="Data you can commission."
+        lede="Each service produces a record a person prepared and, where the work requires it, a different person reviewed. Preparing that record does not train a model."
+        className="scroll-mt-24"
+      >
+        <ul className="grid gap-4 lg:grid-cols-2">
+          {services.map((service) => (
+            <li
+              key={service.title}
+              className={cn("rounded-2xl border border-line bg-card p-7 md:p-8", service.title === "Annotation" && "lg:col-span-2")}
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <h3 className="text-2xl">{service.title}</h3>
+                <p className="eyebrow text-accent">{service.status}</p>
+              </div>
+              <p className="mt-4 max-w-3xl text-base leading-7 text-muted">{service.body}</p>
+              {"note" in service && service.note ? <p className="mt-4 text-sm leading-6 text-ink">{service.note}</p> : null}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <section className="border-y border-line bg-card">
+        <div className="page py-20 md:py-28">
+          <p className="eyebrow text-muted">Quality</p>
+          <h2 className="heading-title mt-4 max-w-[16em]">A record you can trace.</h2>
+          <p className="measure mt-4 text-base leading-7 text-muted">
+            The schema, the specialist, the independent review, and the stored decision stay together. Prepared examples are versioned for export.
+          </p>
+          <ol className="relative mt-14 grid gap-10 lg:grid-cols-4 lg:gap-8">
+            <span aria-hidden className="absolute top-5 right-8 left-8 hidden h-px bg-line lg:block" />
+            {trace.map(([index, title, body]) => (
+              <li key={index} className="relative">
+                <span className="relative z-10 flex size-10 items-center justify-center rounded-full border border-accent bg-card font-serif text-sm text-accent">
+                  {index}
+                </span>
+                <h3 className="mt-5 text-2xl">{title}</h3>
+                <p className="mt-2 text-base leading-7 text-muted">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <Section
+        eyebrow="Examples"
+        title="How a record would look."
+        lede="These illustrations describe the work product. They are not completed client projects."
+      >
+        <div className="grid gap-4 lg:grid-cols-2">
+          {workflows.map((workflow) => (
+            <article key={workflow.title} className="rounded-2xl border border-line bg-card p-7 md:p-8">
+              <h3 className="text-2xl">{workflow.title}</h3>
+              <ol className="mt-6 space-y-4">
+                {workflow.steps.map((step, index) => (
+                  <li key={step} className="grid grid-cols-[2rem_1fr] gap-3 text-base leading-7">
+                    <span className="font-serif text-sm text-accent">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="text-ink">{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 border-t border-line pt-5 text-base leading-7 text-muted">{workflow.result}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <CtaBand
+        eyebrow="Consultation"
+        title="Tell us about the data."
+        body="Describe the material and the record you need. We reply by email."
+        href="/consultation?type=data_infrastructure"
+        label="Request a consultation"
+      />
+    </>
   );
 }

@@ -119,7 +119,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <CtaBand
         eyebrow="Inquiry"
         title="Discuss this industry."
-        body="Describe the material, the instruction, and the record you need. The inquiry is stored for the internal queue. It is not a contract."
+        body="Describe the material, the instruction, and the record you need. The inquiry is sent by email. It is not a contract."
         href="/consultation?type=general"
         label="Discuss Your Project"
       />

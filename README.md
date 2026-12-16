@@ -31,4 +31,4 @@ npm run typecheck
 npm run build
 ```
 
-Copy `.env.example` to `.env.local` before connecting Supabase, Stripe, email, or a model provider. The public site runs without those values. Workspace data stays empty until a database is configured. Do not commit `.env.local`.
+Copy `.env.example` to `.env.local` before connecting email, Stripe, or a model provider. The public site runs without those values. Inquiries are sent by email when `RESEND_API_KEY` and `EMAIL_FROM` are set. There is no account and no database. Do not commit `.env.local`.

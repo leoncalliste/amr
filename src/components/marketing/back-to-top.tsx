@@ -20,7 +20,7 @@ export function BackToTop() {
       aria-hidden={visible ? undefined : true}
       tabIndex={visible ? 0 : -1}
       className={cn(
-        "fixed bottom-5 right-5 z-30 inline-flex size-11 items-center justify-center rounded-full bg-[#00b5e1] text-white shadow-[0_10px_28px_rgb(7_17_31/0.28)] transition-[opacity,transform,background-color] hover:bg-[#0098c2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none md:bottom-8 md:right-8",
+        "fixed bottom-5 right-5 z-30 inline-flex size-11 items-center justify-center rounded-full bg-accent text-accent-ink shadow-[0_10px_28px_rgb(7_17_31/0.28)] transition-[opacity,transform,background-color] hover:bg-accent-press focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-band motion-reduce:transition-none md:bottom-8 md:right-8",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0",
       )}
     >

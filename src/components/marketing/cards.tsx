@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 
 export function FeatureCard({ title, body }: { title: string; body: string }) {
   return (
-    <article className="surface reveal p-5">
-      <h3 className="text-lg">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-muted">{body}</p>
+    <article className="surface reveal h-full p-6">
+      <h3 className="text-xl">{title}</h3>
+      <p className="mt-3 text-base leading-7 text-muted">{body}</p>
     </article>
   );
 }

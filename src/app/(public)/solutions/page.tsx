@@ -24,17 +24,17 @@ export default function SolutionsPage() {
       <PageHero
         eyebrow="Enterprise solutions"
         title="Start from the requirement."
-        lede="Americantriangle can apply data infrastructure, model evaluation, and enterprise applications to one organizational requirement. Use one division, or combine them. Each division keeps its own record. Nothing on this page is a completed deployment, a customer list, or a measured result."
+        lede="Apply data infrastructure, model evaluation, or enterprise applications to one requirement. One division is enough. When the work crosses divisions, each part keeps its own record."
         crumbs={[
           { href: "/", label: "Home" },
           { label: "Enterprise solutions" },
         ]}
         actions={
           <>
-            <ButtonLink href="/consultation?type=integrated" variant="accent">
+            <ButtonLink href="/consultation?type=integrated" variant="accent" className="rounded-full px-6">
               Request a consultation
             </ButtonLink>
-            <ButtonLink href="#solutions" variant="secondary">
+            <ButtonLink href="#solutions" variant="secondary" tone="night" className="rounded-full px-6">
               Review the solutions
             </ButtonLink>
           </>
@@ -207,7 +207,7 @@ export default function SolutionsPage() {
       <CtaBand
         eyebrow="Consultation"
         title="Describe the requirement."
-        body="The inquiry is stored for the internal queue. Discovery, a recommendation, and an estimate come later. The form is not a contract, and it does not claim a result."
+        body="The inquiry is sent by email. Discovery, a recommendation, and an estimate come later. The form is not a contract, and it does not claim a result."
         href="/consultation?type=integrated"
         label="Request a consultation"
       />

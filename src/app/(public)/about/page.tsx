@@ -142,19 +142,19 @@ export default function AboutPage() {
       <Section eyebrow="How work is judged" title="Review is a step, not a tagline.">
         <ProcessRow steps={review} />
       </Section>
-      <Section eyebrow="What this site will not claim" title="Credibility is what can be shown." className="pt-0">
-        <ul className="max-w-3xl space-y-4 text-sm leading-7 text-muted">
-          <li>No customer logos, testimonials, revenue, headcount, or certifications are published, because those facts are not established here.</li>
-          <li>No corporate legal name or trademark registration is stated beyond the brand name used in this product.</li>
-          <li>Privacy, terms, and cookies pages describe the software. Counsel has not issued binding text.</li>
-          <li>The mission and vision describe the work the company is organized to do. They are not a record of customers, results, or completed research.</li>
+      <Section eyebrow="On the record" title="What this site publishes." className="pt-0">
+        <ul className="max-w-3xl space-y-4 text-base leading-7 text-muted">
+          <li>The services, the method, and the brand name.</li>
+          <li>Customer logos, revenue, headcount, and certifications appear only after those facts are established.</li>
+          <li>Privacy, terms, and cookies describe how this site works.</li>
+          <li>The mission and vision describe the work the company is organized to do.</li>
         </ul>
       </Section>
       <TestimonialList items={publishedTestimonials} />
       <CtaBand
         eyebrow="Talk with delivery"
-        title="If you know the service, start an inquiry."
-        body="The form stores the request for the internal queue. It is not a contract and it does not promise a start date."
+        title="Tell us the service."
+        body="Name the division and the requirement. We reply by email."
         href="/consultation"
         label="Request a consultation"
       />

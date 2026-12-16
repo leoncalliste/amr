@@ -83,7 +83,7 @@ const questions = [
   },
   {
     question: "Does a contact message get a reply?",
-    answer: "The message is stored for the internal queue. It does not promise a reply time, an interview, or a start date.",
+    answer: "The message is sent by email. It does not promise a reply time, an interview, or a start date.",
   },
   {
     question: "Are roles remote?",
@@ -97,17 +97,17 @@ export default function CareersPage() {
       <PageHero
         eyebrow="Careers"
         title="Build your work with Americantriangle."
-        lede="Expert contributors qualify before an assignment. Staff roles appear on this page only when a role is approved. Neither path is a promise of work."
+        lede="Experts qualify before an assignment. Staff openings appear here when a role is approved."
         crumbs={[
           { href: "/", label: "Home" },
           { label: "Careers" },
         ]}
         actions={
           <>
-            <ButtonLink href="#open-positions" variant="accent">
+            <ButtonLink href="#open-positions" variant="accent" className="rounded-full px-6">
               See open positions
             </ButtonLink>
-            <ButtonLink href="/contributors/join" variant="secondary">
+            <ButtonLink href="/contributors/join" variant="secondary" tone="night" className="rounded-full px-6">
               Apply as an expert
             </ButtonLink>
           </>
@@ -124,7 +124,7 @@ export default function CareersPage() {
           </li>
           <li className="flex gap-4">
             <span className="text-copper">2.</span>
-            <span>Not an employee. Creating an account does not assign work and does not create a staff user.</span>
+            <span>Not an employee. An expert application does not assign work and does not create a staff role.</span>
           </li>
         </ol>
         <div className="mt-12 max-w-2xl border-t border-line pt-8">
@@ -191,7 +191,7 @@ export default function CareersPage() {
       </Section>
       <CtaBand
         eyebrow="Staff inquiry"
-        title="A message is stored. It is not an offer."
+        title="A message is emailed. It is not an offer."
         body="Use the contact form if you want to ask about staff work. The inquiry does not create an application file, an interview, or a start date."
         href="/contact"
         label="Contact"

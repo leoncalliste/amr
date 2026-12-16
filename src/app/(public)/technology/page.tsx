@@ -24,18 +24,18 @@ export default function TechnologyPage() {
     <>
       <PageHero
         eyebrow="Technology"
-        title="What the work uses, and what it does not claim."
-        lede="This page is the technical scope. A capability is marked by whether the first release stores it, a project has to define it, or it is later. A tool is listed only when it is in the repository, named in the stack notes, or accepted as a model-adapter name. There is no partner logo and no certification."
+        title="The technical scope."
+        lede="A capability is available now, defined inside a project, or later. A tool is listed when it is in this repository, named in the stack, or accepted as a model adapter."
         crumbs={[
           { href: "/", label: "Home" },
           { label: "Technology" },
         ]}
         actions={
           <>
-            <ButtonLink href="#stack" variant="accent">
+            <ButtonLink href="#stack" variant="accent" className="rounded-full px-6">
               Read the register
             </ButtonLink>
-            <ButtonLink href="/consultation?type=integrated" variant="secondary">
+            <ButtonLink href="/consultation?type=integrated" variant="secondary" tone="night" className="rounded-full px-6">
               Request a consultation
             </ButtonLink>
           </>
@@ -116,7 +116,7 @@ export default function TechnologyPage() {
       <CtaBand
         eyebrow="Consultation"
         title="Name the technical constraint in the inquiry."
-        body="The form stores the request. It does not start a build, connect a model provider, or claim a result."
+        body="The form emails the request. It does not start a build, connect a model provider, or claim a result."
         href="/consultation?type=integrated"
         label="Request a consultation"
       />

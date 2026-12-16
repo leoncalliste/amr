@@ -13,21 +13,22 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/chadnelsonsource/amr2.git"
+    "url": "git+https://github.com/leoncalliste/amr.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/chadnelsonsource/amr2/issues"
+    "url": "https://github.com/leoncalliste/amr/issues"
   },
-  "homepage": "https://github.com/chadnelsonsource/amr2#readme",
+  "homepage": "https://github.com/leoncalliste/amr#readme",
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
     "clsx": "^2.1.1",
     "inngest": "^4.26.2",
+    "motion": "^15.0.2",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

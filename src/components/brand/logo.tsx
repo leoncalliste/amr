@@ -18,7 +18,7 @@ export function Logo({
 export function LogoLink() {
   return (
     <Link href="/" className="inline-flex min-h-11 items-center rounded-sm">
-      <Logo />
+      <Logo imageClassName="h-12" />
     </Link>
   );
 }

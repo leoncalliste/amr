@@ -41,12 +41,12 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-line bg-canvas text-ink">
-      <div className="page py-16 md:py-20">
+      <div className="page py-16 md:py-24">
         {crumbs ? <Breadcrumbs items={crumbs} /> : null}
-        <p className="eyebrow text-accent">{eyebrow}</p>
-        <h1 className="heading-display mt-4">{title}</h1>
-        <p className="measure mt-5 text-base leading-7 text-muted">{lede}</p>
-        {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+        <p className={cn("eyebrow text-accent", crumbs && "mt-6")}>{eyebrow}</p>
+        <h1 className="heading-display mt-5 max-w-[16em]">{title}</h1>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/75">{lede}</p>
+        {actions ? <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div> : null}
       </div>
     </section>
   );
@@ -68,7 +68,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={cn("page py-16 md:py-24", className)}>
+    <section id={id} className={cn("page py-20 md:py-28", className)}>
       {title ? <SectionHeading eyebrow={eyebrow} title={title} lede={lede} /> : eyebrow ? <p className="eyebrow text-muted">{eyebrow}</p> : null}
       <div className={title || lede ? "mt-10" : undefined}>{children}</div>
     </section>
@@ -152,7 +152,7 @@ export function SplitPanel({
   aside: React.ReactNode;
 }) {
   return (
-    <section className="page grid items-start gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
+    <section className="page grid items-start gap-12 py-20 md:py-28 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
         <SectionHeading eyebrow={eyebrow} title={title} />
         <div className="measure mt-5 space-y-4 text-base leading-7 text-muted">{children}</div>
@@ -194,13 +194,13 @@ export function CtaBand({
   label: string;
 }) {
   return (
-    <section className="page pb-20">
-      <div className="rounded-2xl bg-night px-7 py-10 text-band md:px-10 md:py-12">
-        <p className="eyebrow text-band/75">{eyebrow}</p>
-        <h2 className="heading-title mt-4 text-band">{title}</h2>
-        <p className="measure mt-4 text-sm leading-6 text-band/80">{body}</p>
+    <section className="page pb-20 md:pb-28">
+      <div className="rounded-3xl bg-night px-7 py-12 text-band md:px-12 md:py-16">
+        <p className="eyebrow text-accent">{eyebrow}</p>
+        <h2 className="heading-title mt-4 max-w-[16em] text-band">{title}</h2>
+        <p className="mt-5 max-w-xl text-lg leading-8 text-band/80">{body}</p>
         <div className="mt-8">
-          <ButtonLink href={href} variant="accent">
+          <ButtonLink href={href} variant="accent" className="rounded-full px-6">
             {label}
           </ButtonLink>
         </div>

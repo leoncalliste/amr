@@ -4,6 +4,7 @@ import { emailOutcome } from "@/server/observability/record";
 
 export async function sendTransactionalEmail(input: {
   to: string;
+  replyTo?: string;
   subject: string;
   text: string;
 }): Promise<{ ok: true } | { ok: false; error: "email_not_configured" | "email_failed"; errorId?: string }> {
@@ -17,6 +18,7 @@ export async function sendTransactionalEmail(input: {
     const result = await resend.emails.send({
       from,
       to: input.to,
+      replyTo: input.replyTo,
       subject: input.subject,
       text: input.text,
     });

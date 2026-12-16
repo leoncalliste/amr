@@ -13,11 +13,13 @@ export function NavLink({
   pathname,
   onNavigate,
   group,
+  placement = "header",
 }: {
   item: NavItem;
   pathname: string;
   onNavigate?: () => void;
   group?: string;
+  placement?: "header" | "menu";
 }) {
   const current = isCurrentPath(pathname, item);
   const name = group && item.label === "Overview" ? `${group} overview` : undefined;
@@ -27,7 +29,16 @@ export function NavLink({
       aria-current={current ? "page" : undefined}
       aria-label={name}
       onClick={onNavigate}
-      className={cn("block min-h-11 rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-line/70 hover:text-ink", current && "font-medium text-ink")}
+      className={cn(
+        "block min-h-11 rounded-lg px-3 py-2 text-sm transition-colors",
+        placement === "menu"
+          ? current
+            ? "bg-line/70 font-medium text-ink"
+            : "text-muted hover:bg-line/50 hover:text-ink"
+          : current
+            ? "font-medium text-ink underline decoration-accent decoration-2 underline-offset-8"
+            : "text-muted hover:text-ink",
+      )}
     >
       {item.label}
     </Link>

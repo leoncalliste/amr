@@ -1,40 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3f6fb;
-  --ink: #0c1730;
-  --copper: #5b4cdb;
-  --pine: #1d4ed8;
-  --line: #d5e1ef;
-  --control: #8aa0b8;
-  --danger: #9f2d3a;
-  --muted: #3e516b;
-  --night: #07111f;
-  --accent: #0891b2;
-  --accent-press: #0e7490;
-  --accent-ink: #07111f;
-  --band: #f7fbff;
-  --canvas: #f7fafc;
-  --card: #ffffff;
+  --paper: #11141b;
+  --canvas: #191a1c;
+  --card: #141618;
+  --ink: #f7f7f5;
+  --copper: #0c8f82;
+  --pine: #137f72;
+  --line: #2c3130;
+  --control: #5c6764;
+  --danger: #f0b4c0;
+  --muted: #a3a8a6;
+  --night: #11141b;
+  --accent: #0c8f82;
+  --accent-press: #0a756b;
+  --accent-ink: #071412;
+  --band: #f4f5f4;
   --font-weight-heading: 520;
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: light;
-}
-
-.dark {
-  --paper: #070d18;
-  --canvas: #08101c;
-  --card: #101a2e;
-  --ink: #f4f8ff;
-  --copper: #b7a6ff;
-  --pine: #7cb7ff;
-  --line: #24344d;
-  --control: #6d82a0;
-  --danger: #f0b4c0;
-  --muted: #a9b8cc;
-  --night: #050a14;
-  --accent: #22d3ee;
-  --accent-press: #06b6d4;
   color-scheme: dark;
 }
 
@@ -111,14 +94,9 @@ body {
 }
 
 .site-header {
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-  background: color-mix(in srgb, var(--card) 86%, transparent);
-  backdrop-filter: blur(18px);
-}
-
-.dark .site-header {
-  border-bottom-color: color-mix(in srgb, var(--line) 75%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
   background: color-mix(in srgb, var(--canvas) 84%, transparent);
+  backdrop-filter: blur(18px);
 }
 
 .skip-link {
@@ -166,6 +144,7 @@ body {
 
   .measure {
     max-width: 65ch;
+    text-wrap: pretty;
   }
 
   .heading-display {
@@ -181,29 +160,14 @@ body {
   }
 
   .surface {
-    border: 1px solid color-mix(in srgb, var(--line) 88%, white);
+    border: 1px solid var(--line);
     border-radius: 1rem;
-    background:
-      linear-gradient(180deg, color-mix(in srgb, white 46%, transparent), color-mix(in srgb, white 6%, transparent) 42%),
-      color-mix(in srgb, var(--card) 92%, transparent);
-    box-shadow: 0 1px 2px rgb(7 17 31 / 0.04), 0 10px 28px rgb(7 17 31 / 0.05);
-    backdrop-filter: blur(14px);
-    transition:
-      border-color 180ms var(--ease-brand),
-      background-color 180ms var(--ease-brand),
-      box-shadow 180ms var(--ease-brand);
+    background: var(--card);
+    transition: border-color 180ms var(--ease-brand);
   }
 
   .surface:hover {
-    border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
-    box-shadow: 0 1px 2px rgb(7 17 31 / 0.04), 0 16px 36px rgb(7 17 31 / 0.08);
-  }
-
-  .dark .surface {
-    border-color: color-mix(in srgb, var(--line) 80%, white);
-    background:
-      linear-gradient(180deg, color-mix(in srgb, white 9%, transparent), transparent 46%),
-      color-mix(in srgb, var(--card) 84%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
   }
 
   .hero-wash {
@@ -326,6 +290,18 @@ dialog.sheet::backdrop {
   }
 }
 
+.us-route {
+  stroke-opacity: 0.5;
+  transition:
+    stroke-opacity 400ms ease,
+    stroke-width 400ms ease;
+}
+
+.us-route[data-hot="true"] {
+  stroke-opacity: 1;
+  stroke-width: 2.2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -342,6 +318,10 @@ dialog.sheet::backdrop {
   .cycle-line,
   .surface,
   .disclose {
+    transition: none;
+  }
+
+  .us-route {
     transition: none;
   }
 
@@ -416,4 +396,5 @@ h4 {
   font-weight: var(--font-weight-heading);
   letter-spacing: -0.02em;
   line-height: 1.15;
+  text-wrap: balance;
 }

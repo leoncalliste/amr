@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LogoLink } from "@/components/brand/logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { headerNav } from "@/config/catalog";
@@ -26,12 +25,12 @@ export function SiteHeader() {
 
   return (
     <header className="site-header relative sticky top-0 z-40 text-ink">
-      <div className="page flex items-center justify-between gap-4 py-4">
+      <div className="page flex items-center justify-between gap-4 py-1.5">
         <LogoLink />
         <button
           ref={menuButtonRef}
           type="button"
-          className="min-h-11 rounded-lg px-3 text-sm text-muted transition-colors hover:bg-line/70 hover:text-ink md:hidden"
+          className="min-h-11 rounded-lg px-3 text-sm text-muted transition-colors hover:bg-line/70 hover:text-ink lg:hidden"
           aria-expanded={open}
           aria-haspopup="dialog"
           aria-controls="site-menu"
@@ -39,30 +38,28 @@ export function SiteHeader() {
         >
           Menu
         </button>
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {headerNav.map((item) => (
             <NavLink key={item.href} item={item} pathname={pathname} />
           ))}
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
-          <ButtonLink href="/consultation" variant="accent" className="rounded-full bg-[#00b5e1] px-5 text-white hover:bg-[#0098c2]">
+        <div className="hidden items-center gap-2 lg:flex">
+          <ButtonLink href="/consultation" variant="accent" className="rounded-full px-5">
             Request a consultation
           </ButtonLink>
-          <ThemeToggle />
         </div>
       </div>
       <Dialog id="site-menu" open={open} title="Menu" onClose={() => setOpen(false)}>
         <div>
           <nav aria-label="Primary">
             {headerNav.map((item) => (
-              <NavLink key={item.href} item={item} pathname={pathname} onNavigate={closeMenu} />
+              <NavLink key={item.href} item={item} pathname={pathname} onNavigate={closeMenu} placement="menu" />
             ))}
           </nav>
           <div className="mt-4 flex flex-col gap-2">
-            <ButtonLink href="/consultation" variant="primary" className="rounded-full">
+            <ButtonLink href="/consultation" variant="accent" className="rounded-full">
               Request a consultation
             </ButtonLink>
-            <ThemeToggle />
           </div>
         </div>
       </Dialog>

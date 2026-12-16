@@ -37,7 +37,7 @@ export default function PrivacyPage() {
 
       <h2 id="browser">Browser storage</h2>
       <p>
-        The theme control stores a light or dark preference in the browser. No account cookie, analytics script, advertising script, or error-monitoring script is installed, and there is no cookie banner. Details are on the <Link href="/cookies">cookies page</Link>.
+        The site does not store a theme preference. No account cookie, analytics script, advertising script, or error-monitoring script is installed, and there is no cookie banner. Details are on the <Link href="/cookies">cookies page</Link>.
       </p>
 
       <h2 id="retention">Retention</h2>

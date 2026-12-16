@@ -195,3 +195,23 @@ export function leadResult(input: { stored: boolean; emailSent: boolean; referen
   if (!input.emailSent) return { status: "error", message: `The inquiry could not be sent.${reference}` };
   return { status: "received", message: "Your inquiry was sent by email. No account was created." };
 }
+
+/** The team copy is the delivery. A confirmation to the sender is optional after that. */
+export function inquiryDeliveryResult(input: {
+  teamSent: boolean;
+  confirmationSent: boolean;
+  notConfigured: boolean;
+  reference?: string;
+}): { status: "received" | "error"; message: string } {
+  if (!input.teamSent) {
+    if (input.notConfigured) return { status: "error", message: "Email delivery is not configured." };
+    return leadResult({ stored: false, emailSent: false, reference: input.reference });
+  }
+  if (!input.confirmationSent) {
+    return {
+      status: "received",
+      message: "Your inquiry was sent to the team by email. A confirmation could not be sent to you. No account was created.",
+    };
+  }
+  return leadResult({ stored: false, emailSent: true });
+}

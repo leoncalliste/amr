@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { InquiryLayout, PageHero } from "@/components/marketing/sections";
 import { pageMetadata } from "@/config/seo";
+import { site } from "@/config/site";
 import { LeadForm } from "@/features/leads/lead-form";
 
 export const metadata = pageMetadata(
@@ -9,47 +9,47 @@ export const metadata = pageMetadata(
   "/contact",
 );
 
-const questions = [
-  {
-    question: "Is sending this form a contract?",
-    answer: "No. The inquiry is sent by email. It does not set a rate, a volume of work, or a service level.",
-  },
-  {
-    question: "What is sent?",
-    answer: "Name, business email, company, optional title, industry, area of interest, project description, and any timeline, scope, or notes, plus consent to be contacted. The message is emailed. It is not written to a database in this application.",
-  },
-  {
-    question: "Who can read it?",
-    answer: "The team receives an email copy when notification email is configured. You receive a short confirmation at the address you entered. The inquiry is not published, and this form does not send it to a model provider.",
-  },
-] as const;
-
 export default function ContactPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Contact"
-        title="Tell us about the work."
-        lede="Describe the requirement and the area it belongs to. The inquiry is sent by email. It is not a contract, a quote, or a start date. A partnership proposal uses the partnership form."
-        crumbs={[
-          { href: "/", label: "Home" },
-          { label: "Contact" },
-        ]}
-      />
-      <InquiryLayout
-        title="Before you submit"
-        intro={
-          <>
-            <Link href="/partners" className="text-ink underline decoration-line underline-offset-4">
-              Propose a partnership
-            </Link>{" "}
-            if the request is a collaboration rather than a project.
-          </>
-        }
-        notes={questions}
-      >
-        <LeadForm defaultType="other" />
-      </InquiryLayout>
-    </>
+    <section className="bg-canvas text-ink">
+      <div className="page grid items-start gap-12 py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16 lg:py-24">
+        <div className="lg:sticky lg:top-28">
+          <h1 className="heading-display max-w-[12em] text-ink">Tell us about the work.</h1>
+          <p className="mt-6 max-w-md text-lg leading-8 text-ink/70">
+            Describe the requirement and the area it belongs to. The inquiry is sent by email. It is not a contract, a quote, or a start date.
+          </p>
+          <div className="mt-10 flex gap-3 border-t border-white/10 pt-8">
+            <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                d="M3.5 6.5h17v11h-17z"
+              />
+              <path fill="none" stroke="currentColor" strokeWidth="1.6" d="m4 7 8 6 8-6" />
+            </svg>
+            <div>
+              <p className="text-sm text-ink/70">Drop us a line.</p>
+              <a
+                href={`mailto:${site.contactEmail}`}
+                className="mt-1 inline-flex min-h-11 items-center text-lg font-medium text-accent underline decoration-transparent underline-offset-4 hover:decoration-accent"
+              >
+                {site.contactEmail}
+              </a>
+            </div>
+          </div>
+          <p className="mt-8 max-w-md text-sm leading-6 text-ink/50">
+            A collaboration uses the{" "}
+            <Link href="/partners" className="text-ink/80 underline decoration-white/30 underline-offset-4 hover:decoration-ink">
+              partnership form
+            </Link>
+            .
+          </p>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-night p-6 md:p-8">
+          <LeadForm defaultType="other" tone="night" />
+        </div>
+      </div>
+    </section>
   );
 }

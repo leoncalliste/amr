@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { interestFromQuery, leadResult, partnershipCategoryFromQuery, reviewLead, routeLead } from "./leads";
+import { inquiryDeliveryResult, interestFromQuery, leadResult, partnershipCategoryFromQuery, reviewLead, routeLead } from "./leads";
 
 const valid = {
   inquiryType: "model_intelligence",
@@ -146,5 +146,14 @@ describe("leads", () => {
     expect(leadResult({ stored: false, emailSent: true }).message).toMatch(/sent by email/);
     expect(leadResult({ stored: false, emailSent: false, reference: "11111111-1111-4111-8111-111111111111" }).message).toMatch(/Reference 11111111/);
     expect(leadResult({ stored: false, emailSent: false, reference: "stack at file.ts" }).message).not.toMatch(/file\.ts/);
+  });
+
+  it("treats the team email as delivery and the confirmation as optional", () => {
+    expect(inquiryDeliveryResult({ teamSent: false, confirmationSent: false, notConfigured: true }).message).toMatch(/not configured/);
+    expect(inquiryDeliveryResult({ teamSent: false, confirmationSent: true, notConfigured: false }).status).toBe("error");
+    const partial = inquiryDeliveryResult({ teamSent: true, confirmationSent: false, notConfigured: false });
+    expect(partial.status).toBe("received");
+    expect(partial.message).toMatch(/confirmation could not be sent/i);
+    expect(inquiryDeliveryResult({ teamSent: true, confirmationSent: true, notConfigured: false }).message).toMatch(/sent by email/);
   });
 });

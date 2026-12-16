@@ -29,7 +29,7 @@ export function Dialog({
   }, [open]);
 
   useEffect(() => {
-    const query = window.matchMedia("(min-width: 48rem)");
+    const query = window.matchMedia("(min-width: 64rem)");
     function closeOnDesktop() {
       if (query.matches) onClose();
     }

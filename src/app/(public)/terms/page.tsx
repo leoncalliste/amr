@@ -22,9 +22,9 @@ export default function TermsPage() {
 
       <h2 id="today">What a visitor can rely on today</h2>
       <ul>
-        <li>Sending a contact or consultation form stores the inquiry. It does not set a price, a volume of work, or a service level.</li>
-        <li>Creating an account does not make someone an employee, a contractor, or a guaranteed assignee. Staff accounts are not created from the public form.</li>
-        <li>Contributor qualification is a separate decision. An account is not a promise of paid work.</li>
+        <li>Sending a contact or consultation form emails the inquiry. It does not set a price, a volume of work, or a service level.</li>
+        <li>This site does not create an account. An expert application does not make someone an employee, a contractor, or a guaranteed assignee.</li>
+        <li>Contributor qualification is a separate decision. An application is not a promise of paid work.</li>
         <li>A client invoice and a contributor payout are separate records. Creating an invoice does not mark the work paid.</li>
       </ul>
 

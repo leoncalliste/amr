@@ -54,7 +54,7 @@ export function OfferPage({
       <CtaBand
         eyebrow="Next step"
         title="Describe the service. It is not a contract."
-        body="The inquiry is stored for the internal queue. Consent is required before anyone is contacted about it."
+        body="The inquiry is sent by email. Consent is required before anyone is contacted about it."
         href={`/consultation?type=${inquiry}`}
         label="Request a consultation"
       />

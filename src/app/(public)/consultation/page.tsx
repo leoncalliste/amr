@@ -18,11 +18,11 @@ const questions = [
   },
   {
     question: "Which area should I pick?",
-    answer: "Choose the closest division, an integrated engagement, or Other. A partnership proposal uses the partnership form. The choice routes the queue. It does not start the work.",
+    answer: "Choose the closest division, an integrated engagement, or Other. A partnership proposal uses the partnership form. The choice labels the email. It does not start the work.",
   },
   {
-    question: "What is stored?",
-    answer: "Name, business email, company, optional title, industry, area of interest, project description, and any timeline, scope, or notes, plus consent to be contacted. The privacy page describes handling. Counsel has not issued a privacy policy.",
+    question: "What is sent?",
+    answer: "Name, business email, company, optional title, industry, area of interest, project description, and any timeline, scope, or notes, plus consent to be contacted. The message is emailed. This site does not keep an account or an inquiry database. The privacy page describes handling. Counsel has not issued a privacy policy.",
   },
   {
     question: "Will a contributor be assigned from this form?",
@@ -40,7 +40,7 @@ export default async function ConsultationPage({ searchParams }: { searchParams:
       <PageHero
         eyebrow="Consultation"
         title="Request a consultation."
-        lede="Describe the outcome you want. The area you choose routes the inquiry. It is not a contract."
+        lede="Describe the outcome you want and the division it belongs to. We reply by email."
         crumbs={[
           { href: "/", label: "Home" },
           { label: "Consultation" },

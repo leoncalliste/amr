@@ -66,7 +66,7 @@ export function DivisionOverview({
           ))}
         </ul>
       </Section>
-      <Section eyebrow="Use cases" title="Illustrations of the record. Not customer results.">
+      <Section eyebrow="Use cases" title="How a record would look." lede="These examples describe the work product. They are not completed client projects.">
         <div className="grid gap-4 lg:grid-cols-2">
           {useCases.map((item) => (
             <Scenario key={item.title} title={item.title}>

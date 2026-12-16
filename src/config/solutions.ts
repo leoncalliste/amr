@@ -253,7 +253,7 @@ export const engagements = [
   },
   {
     title: "Consultation before scope",
-    body: "The form stores the request. Discovery notes, a recommendation, and an estimate are later records. The form is not a contract and does not start the work.",
+    body: "The form emails the request. Discovery notes, a recommendation, and an estimate are later records. The form is not a contract and does not start the work.",
     href: "/consultation?type=integrated",
     label: "Request a consultation",
   },

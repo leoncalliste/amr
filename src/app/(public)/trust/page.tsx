@@ -87,7 +87,7 @@ export default function TrustPage() {
           <Control
             status="software"
             title="Inquiry data is limited"
-            body="A consultation stores the name, business email, company, industry, area of interest, and project description. Title, timeline, scope, and notes are stored when provided. A partnership proposal stores the organization, an optional website, a category, the proposed collaboration, and relevant experience. Consent is required. A hidden extra field discards the submission. Neither form is sent to a model provider."
+            body="A consultation emails the name, business email, company, industry, area of interest, and project description. Title, timeline, scope, and notes are included when provided. A partnership proposal emails the organization, an optional website, a category, the proposed collaboration, and relevant experience. Consent is required. A hidden extra field discards the submission. Neither form is sent to a model provider."
           />
           <Control
             status="software"
@@ -120,9 +120,9 @@ export default function TrustPage() {
             body="There is no sign-in, sign-up, or password. A form submission emails the inquiry. It does not open a workspace."
           />
           <Control
-            status="software"
-            title="Each action checks the role and the record"
-            body="Server authorization grants only the actions for that role. A reviewer cannot review their own submission. A client sees records for their organization. A suspended account cannot take actions beyond its own profile."
+            status="absent"
+            title="Signed-in roles are not part of this site"
+            body="There is no account that can review a submission, read another organization's records, or take a staff action. Those checks are not a current protection on this public site."
           />
           <Control
             status="software"
@@ -165,7 +165,7 @@ export default function TrustPage() {
       <Section id="privacy" eyebrow="Privacy" title="A product description, not a legal policy." className="scroll-mt-24 pt-0">
         <div className="max-w-3xl space-y-4 text-sm leading-7 text-muted">
           <p>
-            Submitted inquiries and account details are for the internal queue and the account they belong to. Client project data is intended for members of that organization and for staff whose role allows the record. Contributor earnings are intended for that contributor and for finance.
+            An inquiry is an email to the team address and a confirmation to the person who sent it. This site does not keep an account, a client project record, or a contributor earnings record.
           </p>
           <p>
             The <Link href="/privacy" className="text-ink underline decoration-line underline-offset-4">privacy page</Link>, <Link href="/terms" className="text-ink underline decoration-line underline-offset-4">terms page</Link>, and <Link href="/cookies" className="text-ink underline decoration-line underline-offset-4">cookies page</Link> describe the product. Counsel has not issued binding text, and this site does not claim GDPR certification or a completed data-processing agreement.
@@ -178,7 +178,7 @@ export default function TrustPage() {
           <Control
             status="software"
             title="Failed checks are returned, not hidden"
-            body="A model call without approval or a provider key returns an error. An account export or deletion request says so when the audit store is not configured, instead of claiming the request was saved."
+            body="A model call without approval or a provider key returns an error. This site has no account export or deletion request, because it does not create an account."
           />
           <Control
             status="software"
@@ -225,14 +225,14 @@ export default function TrustPage() {
 
       <Section id="inquiries" eyebrow="Security inquiries" title="Ask a security question in the existing form." className="scroll-mt-24 pt-0">
         <p className="max-w-3xl text-sm leading-7 text-muted">
-          Use the contact form and put “Security” in the message, with the question and a way to reply. The inquiry is stored for the internal queue. It is not a disclosure program, it does not promise a response time, and it should not include passwords or secret keys.
+          Use the contact form and put “Security” in the message, with the question and a way to reply. The inquiry is sent by email. It is not a disclosure program, it does not promise a response time, and it should not include passwords or secret keys.
         </p>
       </Section>
 
       <CtaBand
         eyebrow="Contact"
         title="Send a security question."
-        body="The form stores the request. It is not a contract and it is not a certification review."
+        body="The form emails the request. It is not a contract and it is not a certification review."
         href="/contact"
         label="Contact the team"
       />

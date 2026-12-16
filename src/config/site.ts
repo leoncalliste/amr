@@ -5,7 +5,16 @@ export const site = {
   title: "Americantriangle",
   description: `${brandSupport} Americantriangle prepares reviewed data, evaluates model outputs, and delivers enterprise applications as projects.`,
   positioning: brandLine,
+  contactEmail: "daniel@americantriangle.com",
+  /** Inbox for public form submissions. LEAD_NOTIFY_EMAIL overrides this when set. */
+  inquiryEmail: "jonathan@americantriangle.com",
 } as const;
+
+/** Where a submitted inquiry is delivered. The contact page address is not this inbox. */
+export function inquiryRecipient(override?: string): string {
+  const configured = override?.trim();
+  return configured ? configured : site.inquiryEmail;
+}
 
 export function appUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";

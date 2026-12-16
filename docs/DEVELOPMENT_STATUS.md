@@ -1,6 +1,12 @@
 # Americantriangle — Development Status
 
-Status date: 2026-11-20. Steps 0–26 have a first implementation in the working tree. **Production is not launched.** Nothing has been committed in this pass.
+Status date: 2026-12-15. **Production is not launched.**
+
+## Current application
+
+This repository is a public Next.js site. Inquiries are sent by email through Resend. There is no account, no sign-in, and no database. The public service pages are Data, Evaluation, and Engineering. Canonical URLs use https://americantriangle.com.
+
+The notes below are a development log. Where they mention Supabase, a stored inquiry queue, accounts, or a light theme, they describe earlier passes, not the running site.
 
 Primary reference: [MASTER_DEVELOPMENT_ROADMAP.md](MASTER_DEVELOPMENT_ROADMAP.md).
 
@@ -87,12 +93,12 @@ Primary reference: [MASTER_DEVELOPMENT_ROADMAP.md](MASTER_DEVELOPMENT_ROADMAP.md
 
 ## Remaining risks
 
-See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md). The blocking items are an unapplied database, placeholder legal text, and untested hosted integrations.
+See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) and [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md). This public site does not use a database. Production still needs counsel's legal text, the host's email environment, and any hosted integration that is named but not connected.
 
 ## Verification
 
-- `npm test`: 81 tests passed.
+- `npm test`: 83 tests passed.
 - `npm run typecheck`: passed.
-- `npm run lint`: passed.
-- `npm run build` (`next build --webpack`): passed, 79 pages, including `GET /api/health`. The Turbopack build crashed in this environment, so the script uses webpack.
-- Browser check of the running dev server: homepage mobile menu opens, industries shows the laboratory photograph, resources lists the three notes. Desktop dropdowns were not exercised because the tool viewport stayed under 400px. Playwright was not run. Hosted Supabase and Stripe were not executed.
+- `npm run lint`: passed, with two image-element warnings on the logo and the map poster.
+- `npm run build` (`next build --webpack`): passed, 54 pages, including `GET /api/health`. The script uses webpack because Turbopack crashed in this environment.
+- `npm run test:e2e`: 2 Playwright tests passed.

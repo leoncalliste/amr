@@ -18,19 +18,19 @@ export default function IndustriesPage() {
     <>
       <PageHero
         eyebrow="Industries"
-        title="AI Solutions Built Around Real Industry Challenges."
-        lede="From high-quality data and advanced model evaluation to intelligent enterprise applications, Americantriangle helps organizations turn AI capabilities into practical solutions. A customer can use one division or combine them. These are domains that can be scoped, not a client list."
+        title="Industry work, scoped to the requirement."
+        lede="Healthcare, finance, software, education, manufacturing, and retail. Americantriangle can apply data infrastructure, model evaluation, or enterprise applications. One division is enough."
         crumbs={[
           { href: "/", label: "Home" },
           { label: "Industries" },
         ]}
         actions={
           <>
-            <ButtonLink href="#industry-overview" variant="accent">
-              Explore Our Solutions
+            <ButtonLink href="#industry-overview" variant="accent" className="rounded-full px-6">
+              Explore our solutions
             </ButtonLink>
-            <ButtonLink href="/consultation?type=general" variant="secondary" className="border-white/25 bg-transparent text-[#f6f3ec] hover:border-white">
-              Talk to Our Team
+            <ButtonLink href="/consultation?type=general" variant="secondary" tone="night" className="rounded-full px-6">
+              Request a consultation
             </ButtonLink>
           </>
         }
@@ -102,10 +102,10 @@ export default function IndustriesPage() {
       </Section>
       <CtaBand
         eyebrow="Next step"
-        title="Let's Explore What AI Can Do for Your Industry."
-        body="Tell us about your organization's challenges and explore how Americantriangle's AI capabilities may support your objectives. The inquiry is stored for the internal queue. It is not a contract, and it does not claim a result."
+        title="Tell us the industry and the requirement."
+        body="Name the domain and the division. We reply by email."
         href="/consultation?type=general"
-        label="Discuss Your Project"
+        label="Request a consultation"
       />
     </>
   );

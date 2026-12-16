@@ -13,15 +13,15 @@ export default function CookiesPage() {
     <MarketingArticle
       eyebrow="Cookies"
       title="What this browser stores."
-      lede="This page describes the theme preference stored in the browser. It is not a cookie policy. Counsel has not issued one."
+      lede="This page describes what the public site stores in the browser. It is not a cookie policy. Counsel has not issued one."
       current="/cookies"
     >
       <CounselNote>
         <p>If optional analytics or error monitoring is added later, the script and a real choice have to ship together, and counsel has to review the notice. A banner is not shown today because there is no optional tracker to accept or reject.</p>
       </CounselNote>
 
-      <h2 id="theme">Theme preference</h2>
-      <p>The Theme control saves the word “light” or “dark” in the browser’s local storage under the key “theme”. The site reads that value to paint the page. This application does not send the preference to a server. If no choice is saved, the page uses the light theme.</p>
+      <h2 id="theme">No theme preference</h2>
+      <p>The site is dark. It does not save a light or dark choice, and it does not read a theme value from the browser.</p>
 
       <h2 id="session">No account session</h2>
       <p>The public site does not create an account or a sign-in session. Submitting a form does not set an authentication cookie.</p>

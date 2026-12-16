@@ -3,6 +3,12 @@ import { cn } from "@/lib/utils";
 export const fieldControl =
   "min-h-11 w-full max-w-full rounded-md border border-control bg-paper px-3 text-base text-ink transition-colors placeholder:text-muted aria-invalid:border-danger";
 
+const nightControl = "border-white/15 bg-[#111216] text-ink placeholder:text-ink/40";
+
+function labelClass(tone: "day" | "night") {
+  return tone === "night" ? "mb-2 block text-xs font-medium uppercase tracking-[0.12em] text-white/60" : "mb-1 block font-medium";
+}
+
 function FieldError({ name, error }: { name: string; error: string }) {
   return (
     <span id={`${name}-error`} className="mt-1 block text-danger">
@@ -22,14 +28,23 @@ export function TextField({
   name,
   error,
   hint,
+  tone = "day",
+  className,
   ...props
-}: React.InputHTMLAttributes<HTMLInputElement> & { label: string; name: string; error?: string; hint?: string }) {
+}: React.InputHTMLAttributes<HTMLInputElement> & { label: string; name: string; error?: string; hint?: string; tone?: "day" | "night" }) {
   return (
-    <label className="block text-sm" htmlFor={name}>
-      <span className="mb-1 block font-medium">{label}</span>
-      <input id={name} name={name} aria-invalid={Boolean(error)} aria-describedby={describedBy(name, hint, error)} className={fieldControl} {...props} />
+    <label className={cn("block text-sm", tone === "night" && "text-white/80")} htmlFor={name}>
+      <span className={labelClass(tone)}>{label}</span>
+      <input
+        id={name}
+        name={name}
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy(name, hint, error)}
+        className={cn(fieldControl, tone === "night" && nightControl, className)}
+        {...props}
+      />
       {hint ? (
-        <span id={`${name}-hint`} className="mt-2 block text-muted">
+        <span id={`${name}-hint`} className={cn("mt-2 block text-muted", tone === "night" && "text-white/45")}>
           {hint}
         </span>
       ) : null}
@@ -43,14 +58,23 @@ export function TextArea({
   name,
   error,
   hint,
+  tone = "day",
+  className,
   ...props
-}: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; name: string; error?: string; hint?: string }) {
+}: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; name: string; error?: string; hint?: string; tone?: "day" | "night" }) {
   return (
-    <label className="block text-sm" htmlFor={name}>
-      <span className="mb-1 block font-medium">{label}</span>
-      <textarea id={name} name={name} aria-invalid={Boolean(error)} aria-describedby={describedBy(name, hint, error)} className={cn(fieldControl, "min-h-32 py-2")} {...props} />
+    <label className={cn("block text-sm", tone === "night" && "text-white/80")} htmlFor={name}>
+      <span className={labelClass(tone)}>{label}</span>
+      <textarea
+        id={name}
+        name={name}
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy(name, hint, error)}
+        className={cn(fieldControl, "min-h-32 py-2", tone === "night" && nightControl, className)}
+        {...props}
+      />
       {hint ? (
-        <span id={`${name}-hint`} className="mt-2 block text-muted">
+        <span id={`${name}-hint`} className={cn("mt-2 block text-muted", tone === "night" && "text-white/45")}>
           {hint}
         </span>
       ) : null}
@@ -64,17 +88,26 @@ export function SelectField({
   name,
   error,
   hint,
+  tone = "day",
+  className,
   children,
   ...props
-}: React.SelectHTMLAttributes<HTMLSelectElement> & { label: string; name: string; error?: string; hint?: string }) {
+}: React.SelectHTMLAttributes<HTMLSelectElement> & { label: string; name: string; error?: string; hint?: string; tone?: "day" | "night" }) {
   return (
-    <label className="block text-sm" htmlFor={name}>
-      <span className="mb-1 block font-medium">{label}</span>
-      <select id={name} name={name} className={fieldControl} aria-invalid={Boolean(error)} aria-describedby={describedBy(name, hint, error)} {...props}>
+    <label className={cn("block text-sm", tone === "night" && "text-white/80")} htmlFor={name}>
+      <span className={labelClass(tone)}>{label}</span>
+      <select
+        id={name}
+        name={name}
+        className={cn(fieldControl, tone === "night" && nightControl, className)}
+        aria-invalid={Boolean(error)}
+        aria-describedby={describedBy(name, hint, error)}
+        {...props}
+      >
         {children}
       </select>
       {hint ? (
-        <span id={`${name}-hint`} className="mt-2 block text-muted">
+        <span id={`${name}-hint`} className={cn("mt-2 block text-muted", tone === "night" && "text-white/45")}>
           {hint}
         </span>
       ) : null}

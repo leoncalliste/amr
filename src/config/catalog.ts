@@ -210,9 +210,10 @@ export const engineeringNav = [
 ] as const;
 
 export const headerNav = [
-  { href: "/about", label: "About us", exact: true },
+  { href: "/services/data", label: "Data", exact: false },
+  { href: "/services/intelligence", label: "Evaluation", exact: false },
+  { href: "/services/engineering", label: "Engineering", exact: false },
   { href: "/industries", label: "Industries", exact: false },
-  { href: "/careers", label: "Careers", exact: true },
   { href: "/contact", label: "Contact us", exact: true },
 ] as const;
 

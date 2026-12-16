@@ -1,7 +1,8 @@
 "use server";
 
 import { isRateLimited } from "@/services/operations";
-import { INDUSTRY_LABELS, INDUSTRIES, INQUIRY_LABELS, PARTNERSHIP_LABELS, leadResult, reviewLead, routeLead, type Industry, type PartnershipCategory } from "@/services/leads";
+import { INDUSTRY_LABELS, INDUSTRIES, INQUIRY_LABELS, PARTNERSHIP_LABELS, inquiryDeliveryResult, reviewLead, routeLead, type Industry, type PartnershipCategory } from "@/services/leads";
+import { inquiryRecipient } from "@/config/site";
 import { sendTransactionalEmail } from "@/server/email/send";
 
 export type LeadFormState = {
@@ -54,13 +55,10 @@ export async function submitLead(_previous: LeadFormState, formData: FormData): 
     : expert
       ? "We received your expert application by email. No account was created. This message is not an assignment or a job offer."
       : "We received your inquiry by email. No account was created. This message is not a contract or a quote.";
-  const emailResult = await sendTransactionalEmail({
-    to: reviewed.lead.email,
-    subject: "Americantriangle received your inquiry",
-    text: confirmation,
-  });
-  const notify = process.env.LEAD_NOTIFY_EMAIL;
+  const notify = inquiryRecipient(process.env.LEAD_NOTIFY_EMAIL);
   let teamNotified = false;
+  let teamNotConfigured = false;
+  let teamErrorId: string | undefined;
   if (notify) {
     const industry = (INDUSTRIES as readonly string[]).includes(reviewed.lead.industry)
       ? INDUSTRY_LABELS[reviewed.lead.industry as Industry]
@@ -70,6 +68,7 @@ export async function submitLead(_previous: LeadFormState, formData: FormData): 
       : "Not provided";
     const teamResult = await sendTransactionalEmail({
       to: notify,
+      replyTo: reviewed.lead.email,
       subject: `Inquiry: ${INQUIRY_LABELS[reviewed.lead.inquiryType]}`,
       text: [
         "A new inquiry was sent by email.",
@@ -93,23 +92,23 @@ export async function submitLead(_previous: LeadFormState, formData: FormData): 
       ].join("\n"),
     });
     teamNotified = teamResult.ok;
-  }
-  if (!emailResult.ok && !teamNotified) {
-    if (emailResult.error === "email_not_configured") {
-      return { status: "error", message: "Email delivery is not configured." };
+    if (!teamResult.ok) {
+      teamNotConfigured = teamResult.error === "email_not_configured";
+      teamErrorId = teamResult.errorId;
     }
-    return leadResult({
-      stored: false,
-      emailSent: false,
-      reference: emailResult.errorId,
-    });
   }
+  if (!teamNotified) {
+    return inquiryDeliveryResult({ teamSent: false, confirmationSent: false, notConfigured: teamNotConfigured, reference: teamErrorId });
+  }
+  const emailResult = await sendTransactionalEmail({
+    to: reviewed.lead.email,
+    subject: "Americantriangle received your inquiry",
+    text: confirmation,
+  });
   attempts.set(email, [...prior, now].slice(-5));
-  if (!emailResult.ok) {
-    return {
-      status: "received",
-      message: "Your inquiry was sent to the team by email. A confirmation could not be sent to you. No account was created.",
-    };
-  }
-  return { status: "received", message: "Your inquiry was sent by email. No account was created." };
+  return inquiryDeliveryResult({
+    teamSent: true,
+    confirmationSent: emailResult.ok,
+    notConfigured: false,
+  });
 }

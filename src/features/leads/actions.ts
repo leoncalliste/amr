@@ -53,7 +53,7 @@ export async function submitLead(_previous: LeadFormState, formData: FormData): 
   const confirmation = partnership
     ? "We received your partnership proposal by email. This message is not a partnership agreement, a contract, or an endorsement."
     : expert
-      ? "We received your expert application by email. No account was created. This message is not an assignment or a job offer."
+      ? "We received your application to the expert network. Applications are reviewed, and suitable applicants are contacted when a relevant project is available."
       : "We received your inquiry by email. No account was created. This message is not a contract or a quote.";
   const notify = inquiryRecipient(process.env.LEAD_NOTIFY_EMAIL);
   let teamNotified = false;
@@ -66,30 +66,47 @@ export async function submitLead(_previous: LeadFormState, formData: FormData): 
     const category = (Object.keys(PARTNERSHIP_LABELS) as PartnershipCategory[]).includes(reviewed.lead.partnershipCategory as PartnershipCategory)
       ? PARTNERSHIP_LABELS[reviewed.lead.partnershipCategory as PartnershipCategory]
       : "Not provided";
+    const teamText = expert
+      ? [
+          "A new expert application was sent by email.",
+          `Name: ${reviewed.lead.name}`,
+          `Email: ${reviewed.lead.email}`,
+          `Organization: ${reviewed.lead.organization || "Not provided"}`,
+          "",
+          "Areas of expertise:",
+          reviewed.lead.capabilities,
+          "",
+          "Projects of interest:",
+          reviewed.lead.message,
+          "",
+          "Relevant experience:",
+          reviewed.lead.details || "Not provided.",
+        ].join("\n")
+      : [
+          "A new inquiry was sent by email.",
+          `Area: ${INQUIRY_LABELS[reviewed.lead.inquiryType]}`,
+          `Route: ${route}`,
+          `Name: ${reviewed.lead.name}`,
+          `Email: ${reviewed.lead.email}`,
+          `Organization: ${reviewed.lead.organization || "Not provided"}`,
+          `Title: ${reviewed.lead.jobTitle || "Not provided"}`,
+          `Industry: ${industry}`,
+          `Website: ${reviewed.lead.website || "Not provided"}`,
+          `Partnership category: ${category}`,
+          `Timeline: ${reviewed.lead.timeline || "Not provided"}`,
+          `Scope: ${reviewed.lead.scope || "Not provided"}`,
+          "",
+          reviewed.lead.message,
+          "",
+          reviewed.lead.capabilities || "No capabilities provided.",
+          "",
+          reviewed.lead.details || "No additional information.",
+        ].join("\n");
     const teamResult = await sendTransactionalEmail({
       to: notify,
       replyTo: reviewed.lead.email,
       subject: `Inquiry: ${INQUIRY_LABELS[reviewed.lead.inquiryType]}`,
-      text: [
-        "A new inquiry was sent by email.",
-        `Area: ${INQUIRY_LABELS[reviewed.lead.inquiryType]}`,
-        `Route: ${route}`,
-        `Name: ${reviewed.lead.name}`,
-        `Email: ${reviewed.lead.email}`,
-        `Organization: ${reviewed.lead.organization || "Not provided"}`,
-        `Title: ${reviewed.lead.jobTitle || "Not provided"}`,
-        `Industry: ${industry}`,
-        `Website: ${reviewed.lead.website || "Not provided"}`,
-        `Partnership category: ${category}`,
-        `Timeline: ${reviewed.lead.timeline || "Not provided"}`,
-        `Scope: ${reviewed.lead.scope || "Not provided"}`,
-        "",
-        reviewed.lead.message,
-        "",
-        reviewed.lead.capabilities || "No capabilities provided.",
-        "",
-        reviewed.lead.details || "No additional information.",
-      ].join("\n"),
+      text: teamText,
     });
     teamNotified = teamResult.ok;
     if (!teamResult.ok) {
@@ -106,9 +123,18 @@ export async function submitLead(_previous: LeadFormState, formData: FormData): 
     text: confirmation,
   });
   attempts.set(email, [...prior, now].slice(-5));
-  return inquiryDeliveryResult({
+  const delivered = inquiryDeliveryResult({
     teamSent: true,
     confirmationSent: emailResult.ok,
     notConfigured: false,
   });
+  if (expert && delivered.status === "received") {
+    return {
+      status: "received",
+      message: emailResult.ok
+        ? "Your application was sent. We review applications and contact suitable applicants when a relevant project is available."
+        : "Your application was sent to the team. A confirmation could not be sent to you.",
+    };
+  }
+  return delivered;
 }

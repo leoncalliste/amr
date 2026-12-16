@@ -87,7 +87,7 @@ export function IndustryCard({
             </li>
           ))}
         </ul>
-        <span className="mt-6 text-sm">View the industry</span>
+        <span className="mt-6 text-sm text-accent">See examples</span>
       </Link>
     </article>
   );

@@ -117,14 +117,21 @@ export const leadSchema = z
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["organization"], message: "Enter the company name." });
     }
     if (data.consent !== true) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["consent"], message: "Consent is required before we contact you about this inquiry." });
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["consent"],
+        message:
+          data.inquiryType === "expert"
+            ? "Consent is required before we contact you about this application."
+            : "Consent is required before we contact you about this inquiry.",
+      });
     }
     if (data.inquiryType === "expert") {
       if (data.organization.trim().length === 1) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["organization"], message: "Enter an organization name, or leave it blank." });
       }
       if (data.message.trim().length < 20) {
-        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["message"], message: "Describe the work you can do in at least 20 characters." });
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["message"], message: "Describe the projects you are interested in, using at least 20 characters." });
       }
       if (data.capabilities.trim().length < 20) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["capabilities"], message: "Name your areas of expertise in at least 20 characters." });
